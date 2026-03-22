@@ -7,28 +7,36 @@
             <field name="arch" type="xml">
                 <form>
                     <sheet>
-                        <group>
-                            <field name="name"/>
-                            <field name="employee_id"/>
-                        </group>
-                        <group>
-                            <field name="date_from"/>
-                            <field name="date_to"/>
-                        </group>
-                        <group>
-                            <field name="days_requested" readonly="1"/>
-                            <field name="remaining_balance" readonly="1"/>
-                        </group>
-                        <group>
-                            <field name="state" readonly="1"/>
-                        </group>
-                        <footer>
-                            <button name="action_confirm" type="object" string="Confirmar" class="btn-primary" if="state == 'draft'"/>
-                            <button name="action_approve" type="object" string="Aprobar" class="btn-success" if="state == 'confirm'"/>
-                            <button name="action_refuse" type="object" string="Rechazar" class="btn-danger" if="state == 'confirm'"/>
-                            <button string="Restablecer a borrador" type="object" name="set_to_draft" class="btn-secondary" if="state == 'refuse'"/>
-                            <button name="print_leave_advanced" type="object" string="Imprimir" class="btn-info" if="id != False"/>
-                        </footer>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Motivo de la ausencia"/></h1>
+                        </div>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirm,approve,refuse,cancel"/>
+                        <div name="botones_estado" class="leave-action-bar">
+                            <button name="action_confirm" type="object" string="Enviar a revisión" class="btn-primary"/>
+                            <button name="action_approve" type="object" string="Aprobar" class="btn-success"/>
+                            <button name="action_refuse" type="object" string="Rechazar" class="btn-danger"/>
+                            <button name="action_cancel" type="object" string="Cancelar" class="btn-secondary"/>
+                            <button string="Restablecer a borrador" type="object" name="set_to_draft" class="btn-secondary"/>
+                            <button name="print_leave_advanced" type="object" string="Imprimir" class="btn-info"/>
+                        </div>
+                        <notebook>
+                            <page string="General">
+                                <group>
+                                    <field name="employee_id" widget="many2one_avatar_user"/>
+                                    <field name="leave_type_id"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                </group>
+                                <group>
+                                    <field name="days_requested" readonly="1" help="Días calculados entre las fechas seleccionadas."/>
+                                    <field name="remaining_balance" readonly="1" help="Saldo restante del empleado tras esta solicitud."/>
+                                </group>
+                            </page>
+                            <page string="Notas">
+                                <field name="notes" placeholder="Detalles adicionales..."/>
+                            </page>
+                        </notebook>
                     </sheet>
                 </form>
             </field>
@@ -62,20 +70,16 @@
                     <field name="state"/>
                     <templates>
                         <t t-name="kanban-box">
-                            <div class="o_kanban_record">
-                                <div class="o_kanban_primary_left">
-                                    <span t-esc="record.name.value"/>
+                            <div class="o_kanban_record shadow-sm p-2 mb-2 bg-white rounded border">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-bold text-primary" t-esc="record.name.value"/>
+                                    <span class="badge badge-pill badge-info" t-esc="record.state.value"/>
                                 </div>
-                                <div class="o_kanban_secondary_left">
-                                    <span t-esc="record.employee_id.value"/>
+                                <div class="text-muted small mb-1">
+                                    <i class="fa fa-user"></i> <span t-esc="record.employee_id.value"/>
                                 </div>
-                                <div>
-                                    <span><i class="fa fa-calendar"></i> <t t-esc="record.date_from.value"/> - <t t-esc="record.date_to.value"/></span>
-                                </div>
-                                <div>
-                                    <span t-attf-class="leave-state-{{ record.state.raw }}">
-                                        <t t-esc="record.state.value"/>
-                                    </span>
+                                <div class="text-muted small">
+                                    <i class="fa fa-calendar"></i> <t t-esc="record.date_from.value"/> - <t t-esc="record.date_to.value"/>
                                 </div>
                             </div>
                         </t>
@@ -89,6 +93,7 @@
             <field name="name">Solicitudes de Ausencia</field>
             <field name="res_model">hr.leave.advanced</field>
             <field name="view_mode">tree,form,kanban</field>
+            <field name="view_id" ref="hr_leave_tree"/>
             <field name="context">{}</field>
         </record>
 

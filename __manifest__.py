@@ -10,6 +10,7 @@
     'data': [
         'security/groups.xml',
         'security/ir.model.access.xml',
+        'data/models.xml',
         'data/leave_types.xml',
         'data/mail_template.xml',
         'views/hr_leave_views.xml',
