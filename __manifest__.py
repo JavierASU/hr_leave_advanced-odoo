@@ -23,4 +23,9 @@
     ],
     'installable': True,
     'application': True,
+    'assets': {
+        'web.assets_backend': [
+            'hr_leave_advanced/static/src/css/leave_advanced_styles.css',
+        ],
+    },
 }

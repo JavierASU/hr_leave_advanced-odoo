@@ -1,1 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?><odoo><data></data></odoo>
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_hr_leave_advanced_root"
+              name="Ausencias Avanzadas"
+              parent="hr.menu_hr_root"
+              sequence="100"/>
+
+    <menuitem id="menu_hr_leave_advanced_requests"
+              name="Solicitudes de Ausencia"
+              parent="menu_hr_leave_advanced_root"
+              action="action_hr_leave_advanced"
+              sequence="10"/>
+
+    <menuitem id="menu_hr_leave_advanced_types"
+              name="Tipos de Ausencia"
+              parent="menu_hr_leave_advanced_root"
+              action="action_hr_leave_type"
+              sequence="20"/>
+</odoo>

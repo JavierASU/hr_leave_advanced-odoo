@@ -1,0 +1,48 @@
+/* Estilos personalizados para mejorar la UI del módulo hr_leave_advanced */
+.o_leave_advanced_kanban .o_kanban_record {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border: 1px solid #e0e0e0;
+    margin-bottom: 12px;
+    background: #fff;
+    transition: box-shadow 0.2s;
+}
+.o_leave_advanced_kanban .o_kanban_record:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+    border-color: #b3d4fc;
+}
+.o_leave_advanced_kanban .o_kanban_record .o_kanban_primary_left {
+    font-weight: bold;
+    color: #1976d2;
+}
+.o_leave_advanced_kanban .o_kanban_record .o_kanban_secondary_left {
+    color: #757575;
+}
+.o_leave_advanced_kanban .o_kanban_record .leave-state-approve {
+    background: #e8f5e9;
+    color: #388e3c;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+}
+.o_leave_advanced_kanban .o_kanban_record .leave-state-refuse {
+    background: #ffebee;
+    color: #d32f2f;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+}
+.o_leave_advanced_kanban .o_kanban_record .leave-state-confirm {
+    background: #fffde7;
+    color: #fbc02d;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+}
+.o_leave_advanced_kanban .o_kanban_record .leave-state-draft {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+}
